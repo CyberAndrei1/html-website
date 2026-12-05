@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christian Andrei — Software, Hardware & Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #0c0c10;
+      --surface-hover: #121218;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f6;
+      --muted: #8e8ea0;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.15), transparent),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 5, 7, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 20%, var(--accent) 75%, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #050507;
+      border-color: var(--text);
+    }
+
+    .btn-primary:hover {
+      background: #dceeff;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    /* Terminal Box */
+    .terminal {
+      background: #09090d;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .terminal-bar {
+      background: #111117;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dots span:nth-child(1) { background: #ff5f56; }
+    .dots span:nth-child(2) { background: #ffbd2e; }
+    .dots span:nth-child(3) { background: #27c93f; }
+
+    .terminal-title {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .terminal-body {
+      padding: 16px;
+      font-size: 0.82rem;
+      min-height: 220px;
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .line-cmd { color: var(--green); }
+    .line-out { color: #cbd5e1; white-space: pre-wrap; }
+    .line-dim { color: var(--muted); }
+
+    .terminal-cmds {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: #0c0c11;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cmd-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .cmd-chip:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    /* Sections & Bento Grid */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--x, 50%) var(--y, 50%),
+        rgba(56, 189, 248, 0.1),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #d4d4dc;
+    }
+
+    /* Contact Cards */
+    .contact-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .contact-meta span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .contact-meta strong {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .copy-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 44px;
+      }
+      .col-4, .col-6, .col-8 {
+        grid-column: span 12;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>ichristianandrei.dev</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#projects">Builds</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <div class="badge">// CyberCHR • Bucharest, RO</div>
+        <h1>Building <span class="gradient-text">software, hardware &amp; security</span> projects.</h1>
+        <p>
+          Hey, I'm <strong>Christian Andrei</strong>. I build desktop &amp; mobile Java apps, wire up custom ESP32 &amp; PCB hardware, and compete in cybersecurity CTFs.
+        </p>
+        <div class="cta-row">
+          <a href="#projects" class="btn btn-primary">Explore Builds</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+
+      <!-- Interactive Terminal -->
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="terminal-title">chr@ichristianandrei.dev ~ zsh</div>
+          <div style="width:36px"></div>
+        </div>
+        <div class="terminal-body" id="term-out">
+          <div class="line-dim">Click a command below to inspect profile...</div>
+          <div class="line-cmd">$ whoami</div>
+          <div class="line-out">Christian Andrei (CyberCHR) — Developer, Maker &amp; CTF Player based in Bucharest.</div>
+        </div>
+        <div class="terminal-cmds">
+          <button class="cmd-chip" onclick="runCmd('whoami')">whoami</button>
+          <button class="cmd-chip" onclick="runCmd('stack')">./stack.sh</button>
+          <button class="cmd-chip" onclick="runCmd('hardware')">ls /hardware</button>
+          <button class="cmd-chip" onclick="runCmd('flag')">cat flag.txt</button>
+          <button class="cmd-chip" onclick="runCmd('clear')">clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- About & Stack -->
+    <section id="about">
+      <div class="section-label">01 / Overview</div>
+      <h2>What I Do</h2>
+      <div class="bento" id="stack">
+        <div class="card col-4">
+          <h3>Software &amp; Backend</h3>
+          <p>Object-oriented desktop apps, SQL database integrations, and Android utilities built with clean architecture.</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Android</span>
+            <span class="tag">JDBC</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+
+        <div class="card col-4">
+          <h3>Embedded &amp; PCB Design</h3>
+          <p>Microcontroller firmware, web-controlled hardware setups, 3D CAD enclosures, and custom schematics.</p>
+          <div class="tags">
+            <span class="tag">ESP32</span>
+            <span class="tag">RP2040</span>
+            <span class="tag">KiCad</span>
+            <span class="tag">C++ / Python</span>
+            <span class="tag">CAD</span>
+          </div>
+        </div>
+
+        <div class="card col-4">
+          <h3>Cybersecurity &amp; CTFs</h3>
+          <p>Web exploitation, OSINT, cryptography, and digital forensics challenges with hands-on network tooling.</p>
+          <div class="tags">
+            <span class="tag">CTF</span>
+            <span class="tag">OSINT</span>
+            <span class="tag">Web Sec</span>
+            <span class="tag">Nmap</span>
+            <span class="tag">Linux / macOS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-label">02 / Selected Work</div>
+      <h2>Featured Builds</h2>
+      <div class="bento">
+        <div class="card col-6">
+          <h3>SBA Bank Desktop Suite</h3>
+          <p>Full-featured Java Swing banking client with user authentication, live balance tracking, transaction limits, and cloud/local SQL persistence.</p>
+          <div class="tags">
+            <span class="tag">Java Swing</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Oracle SQL</span>
+          </div>
+        </div>
+
+        <div class="card col-6">
+          <h3>ESP32 Security &amp; Telemetry Hub</h3>
+          <p>Standalone microcontroller web server for real-time incident alerts, Telegram webhook notifications, and wireless hardware control.</p>
+          <div class="tags">
+            <span class="tag">ESP32</span>
+            <span class="tag">Embedded Web</span>
+            <span class="tag">Telegram API</span>
+          </div>
+        </div>
+
+        <div class="card col-6">
+          <h3>Custom KiCad LED Keychain PCB</h3>
+          <p>Compact 8 cm functional ruler PCB designed from scratch with coin-cell power, slide switch, and millimeter/centimeter LED indicators.</p>
+          <div class="tags">
+            <span class="tag">KiCad</span>
+            <span class="tag">PCB Layout</span>
+            <span class="tag">Hardware</span>
+          </div>
+        </div>
+
+        <div class="card col-6">
+          <h3>Convirta Android App</h3>
+          <p>Native Android currency converter powered by live exchange rate APIs with a fast, minimal mobile interface.</p>
+          <div class="tags">
+            <span class="tag">Android</span>
+            <span class="tag">Java</span>
+            <span class="tag">REST API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-label">03 / Connect</div>
+      <h2>Contact &amp; Links</h2>
+      <div class="bento">
+        <div class="card col-6 contact-card" onclick="copyText('contact@ichristianandrei.dev', this)">
+          <div class="contact-meta">
+            <span>EMAIL</span>
+            <strong>contact@ichristianandrei.dev</strong>
+          </div>
+          <div class="copy-pill">Copy</div>
+        </div>
+
+        <a href="https://github.com/chrand267" target="_blank" rel="noopener" class="card col-6 contact-card">
+          <div class="contact-meta">
+            <span>GITHUB</span>
+            <strong>github.com/chrand267</strong>
+          </div>
+          <div class="copy-pill">Open ↗</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Christian Andrei • Hosted on GitHub Pages
+  </footer>
+
+  <script>
+    // Spotlight glow effect on Bento cards
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Interactive terminal commands
+    const outputs = {
+      whoami: "Christian Andrei (CyberCHR) — Developer, Maker & CTF Player based in Bucharest.",
+      stack: "[+] Languages: Java, SQL, Python, C++, HTML/CSS/JS\n[+] Tools: IntelliJ, KiCad, Git, Burp Suite, Nmap",
+      hardware: "ESP32-WROOM-32D/  Raspberry-Pi-Pico-2W/  Flipper-Zero/  Custom-PCBs/",
+      flag: "CTF{w3lc0m3_t0_ichristianandrei_d3v_2026}"
+    };
+
+    function runCmd(cmd) {
+      const box = document.getElementById('term-out');
+      if (cmd === 'clear') {
+        box.innerHTML = '<div class="line-dim">Terminal cleared. Click a command below...</div>';
+        return;
+      }
+      const cmdLine = document.createElement('div');
+      cmdLine.className = 'line-cmd';
+      cmdLine.textContent = `$ ${cmd}`;
+
+      const outLine = document.createElement('div');
+      outLine.className = 'line-out';
+      outLine.textContent = outputs[cmd] || 'Command not found.';
+
+      box.appendChild(cmdLine);
+      box.appendChild(outLine);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Copy to clipboard helper
+    function copyText(text, el) {
+      navigator.clipboard.writeText(text);
+      const pill = el.querySelector('.copy-pill');
+      const old = pill.textContent;
+      pill.textContent = 'Copied!';
+      setTimeout(() => { pill.textContent = old; }, 1600);
+    }
+  </script>
+</body>
+</html>
